@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MySocial — Твоя сеть</title>
+  <style>
+    /* Базовые стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f2f5;
+      color: #1c1e21;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background-color: #1877f2;
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    nav button {
+      background: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #1877f2;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background-color: #166fe5;
+    }
+
+    .post {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .post-author {
+      font-weight: 600;
+      color: #1877f2;
+    }
+
+    .post-time {
+      color: #65676b;
+      font-size: 14px;
+    }
+
+    .post-content {
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-edit, .btn-delete {
+      font-size: 14px;
+      padding: 5px 10px;
+    }
+
+    .btn-edit {
+      background: #e4e6eb;
+      color: #000;
+    }
+
+    .btn-delete {
+      background: #dc3545;
+    }
+
+    .create-post {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .create-post textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      resize: none;
+      height: 80px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .logout-btn {
+      background: #65676b;
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Страница входа -->
+  <div id="loginPage" class="container">
+    <header>
+      <h1>MySocial</h1>
+    </header>
+    <h2>Вход</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Пароль</label>
+        <input type="password" id="loginPassword" required />
+      </div>
+      <button type="submit">Войти</button>
+      <button type="button" onclick="showRegister()">Зарегистрироваться</button>
+    </form>
+  </div>
+
+  <!-- Страница регистрации -->
+  <div id="registerPage" class="container hidden">
+    <header>
+      <h1>MySocial</h1>
+    </header>
+    <h2>Регистрация</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="regUsername">Имя пользователя</label>
+        <input type="text" id="regUsername" required />
+      </div>
+      <div class="form-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" required />
+      </div>
+      <div class="form-group">
+        <label for="regPassword">Пароль</label>
+        <input type="password" id="regPassword" required />
+      </div>
+      <button type="submit">Зарегистрироваться</button>
+      <button type="button" onclick="showLogin()">Уже есть аккаунт?</button>
+    </form>
+  </div>
+
+  <!-- Главная страница (лента) -->
+  <div id="feedPage" class="container hidden">
+    <header>
+      <h1>Моя лента</h1>
+      <button class="logout-btn" onclick="logout()">Выйти</button>
+    </header>
+
+    <!-- Форма создания поста -->
+    <div class="create-post">
+      <textarea id="postContent" placeholder="Что у вас нового?"></textarea>
+      <button onclick="createPost()">Опубликовать</button>
+    </div>
+
+    <!-- Лента постов -->
+    <div id="postsList">
+      <!-- Посты будут добавляться сюда динамически -->
+    </div>
+  </div>
+
+  <script>
+    // Переключение между страницами
+    function showLogin() {
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('registerPage').classList.add('hidden');
+      document.getElementById('feedPage').classList.add('hidden');
+    }
+
+    function showRegister() {
+      document.getElementById('registerPage').classList.remove('hidden');
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('feedPage').classList.add('hidden');
+    }
+
+    function showFeed() {
+      document.getElementById('feedPage').classList.remove('hidden');
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('registerPage').classList.add('hidden');
+    }
+
+    // Выход
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('username');
+      showLogin();
+    }
+
+    // Регистрация
+    document.getElementById('registerForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+
+      const res = await fetch('https://my-social-backend.onrender.com/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password })
+      });
+
+      if (res.ok) {
+        alert('Регистрация успешна! Войдите в систему.');
+        showLogin();
+      } else {
+        const data = await res.json();
+        alert('Ошибка: ' + (data.error || 'Не удалось зарегистрироваться'));
+      }
+    };
+
+    // Вход
+    document.getElementById('loginForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const res = await fetch('https://my-social-backend.onrender.com/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('email', email);
+        loadPosts();
+        showFeed();
+      } else {
+        const data = await res.json();
+        alert('Ошибка входа: ' + (data.error || 'Неверный логин или пароль'));
+      }
+    };
+
+    // Загрузка постов
+    async function loadPosts() {
+      const res = await fetch('https://my-social-backend.onrender.com/api/posts');
+      const posts = await res.json();
+      const postsList = document.getElementById('postsList');
+      postsList.innerHTML = '';
+
+      posts.forEach(post => {
+        const postEl = document.createElement('div');
+        postEl.className = 'post';
+        postEl.innerHTML = `
+          <div class="post-header">
+            <span class="post-author">${post.author}</span>
+            <span class="post-time">${new Date(post.created_at).toLocaleString()}</span>
+          </div>
+          <div class="post-content">${post.content}</div>
+          <div class="post-actions">
+            <button class="btn-edit" onclick="editPost(${post.id}, '${post.content.replace(/'/g, "\\'")}')">Редактировать</button>
+            <button class="btn-delete" onclick="deletePost(${post.id})">Удалить</button>
+          </div>
+        `;
+        postsList.appendChild(postEl);
+      });
+    }
+
+    // Создание поста
+    async function createPost() {
+      const content = document.getElementById('postContent').value;
+      if (!content.trim()) return alert('Пост не может быть пустым');
+
+      const token = localStorage.getItem('token');
+      const res = await fetch('https://my-social-backend.onrender.com/api/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ content })
+      });
+
+      if (res.ok) {
+        document.getElementById('postContent').value = '';
+        loadPosts(); // обновить ленту
+      } else {
+        alert('Не удалось опубликовать пост');
+      }
+    }
+
+    // Удаление поста
+    async function deletePost(id) {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`https://my-social-backend.onrender.com/api/posts/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'Authorization': 'Bearer ' + token
+        }
+      });
+
+      if (res.ok) {
+        loadPosts();
+      } else {
+        alert('Не удалось удалить пост');
+      }
+    }
+
+    // Редактирование поста (упрощённо)
+    async function editPost(id, oldContent) {
+      const newContent = prompt('Редактировать пост:', oldContent);
+      if (!newContent || newContent === oldContent) return;
+
+      const token = localStorage.getItem('token');
+      const res = await fetch(`https://my-social-backend.onrender.com/api/posts/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ content: newContent })
+      });
+
+      if (res.ok) {
+        loadPosts();
+      } else {
+        alert('Не удалось редактировать пост');
+      }
+    }
+
+    // При загрузке страницы — проверяем токен
+    window.onload = function() {
+      if (localStorage.getItem('token')) {
+        showFeed();
+        loadPosts();
+      }
+    };
+  </script>
+</body>
+</html>
